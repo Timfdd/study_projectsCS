@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Task/Task_ver1.csproj" />
+  <Project Path="Task_ver2/Task_ver2.csproj" Id="e2451e10-fb25-4eb0-bfb6-6169c88c4505" />
+</Solution>
