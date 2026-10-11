@@ -1,3 +1,14 @@
 <Solution>
   <Project Path="Task01/Task01.csproj" />
+  <Project Path="Task02/Task02.csproj" Id="842cf016-c938-4689-b501-228ea13ec457" />
+  <Project Path="Task03/Task03.csproj" Id="154e3783-7c0d-4f4b-99d7-5db2f4cf9a11" />
+  <Project Path="Task04/Task04.csproj" Id="d63780ba-7c44-46c9-bc2f-9a475f2a72ba" />
+  <Project Path="Task05/Task05.csproj" Id="73e9fbfb-506e-4739-b901-82fbf9ef8fc7" />
+  <Project Path="Task06/Task06.csproj" Id="903dbc9f-8baf-45a7-990b-ecf80aee0192" />
+  <Project Path="Task07/Task07.csproj" Id="815db572-2468-4cfe-b789-34c0ea441ae6" />
+  <Project Path="Task08/Task08.csproj" Id="5dfded2b-c5e3-4410-b84b-9a5a4127529c" />
+  <Project Path="Task09/Task10.csproj" Id="3c94a72b-98a1-452e-a5c7-890d3e1f807f" />
+  <Project Path="Task11/Task11.csproj" Id="94e0276f-ef5e-41d0-bbe6-e728f13dc66e" />
+  <Project Path="Task12/Task12.csproj" Id="bfb041fc-34e4-4a33-9d7e-ce0171c9fef2" />
+  <Project Path="Task13/Task13.csproj" Id="f7ff9f96-5e30-44ae-9bbb-b85e0daf57ef" />
 </Solution>
