@@ -1,1 +1,1 @@
-Y
+Laboratories, Practics and other study projects
