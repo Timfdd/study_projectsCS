@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Lab01/Lab01.csproj" Id="50ece695-3448-4b9f-81e2-df8271ec7620" />
+  <Project Path="Lab02/Lab02.csproj" Id="2ceea100-5c5a-4aae-8ffa-1c7df7de6264" />
+  <Project Path="Lab03/Lab03.csproj" Id="7e3c3b92-1862-4a29-8b7b-1f4e6855a5a4" />
+  <Project Path="Lab04/Lab04.csproj" />
+  <Project Path="Lab05/Lab05.csproj" Id="90dc8748-884a-4fc2-bd80-fbcb528e6b26" />
+  <Project Path="Lab06/Lab06.csproj" Id="17785694-bbdd-4884-9733-1c7e69e373ac" />
+  <Project Path="Main_Menu/Main_Menu.csproj" />
+</Solution>
