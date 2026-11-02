@@ -24,7 +24,7 @@ namespace Main_Menu
         {
             while (true)
             {
-                Console.WriteLine("             MENU\n            ");
+                Console.WriteLine("                   MENU\n            ");
                 Console.WriteLine("Laboratory01 (L1)        Practice01 (P1)");
                 Console.WriteLine("Laboratory02 (L2)        Practice02 (P2)");
                 Console.WriteLine("Laboratory03 (L3)        Practice03 (P3)");
@@ -302,6 +302,9 @@ namespace Main_Menu
 
         static void Practice01()
         {
+            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
+
+
             long n = Convert.ToInt64(Console.ReadLine());
 
             if (n < 1 || n > 100_000_000) return;
@@ -321,6 +324,9 @@ namespace Main_Menu
 
         static void Practice02()
         {
+            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
+
+
             CultureInfo cul = CultureInfo.InvariantCulture;
 
             string input = Console.In.ReadToEnd();
@@ -366,6 +372,9 @@ namespace Main_Menu
 
         static void Practice03()
         {
+            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
+
+
             long n = long.Parse(Console.ReadLine()!);
             long t = 1, s = n, ans = 0;
 
@@ -397,6 +406,9 @@ namespace Main_Menu
 
         static void Practice04()
         {
+            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
+
+
             long maxN = long.Parse(Console.ReadLine()!);
             long answer = 0, d = 1;
 
