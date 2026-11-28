@@ -5,5 +5,9 @@
   <Project Path="Lab04/Lab04.csproj" />
   <Project Path="Lab05/Lab05.csproj" Id="90dc8748-884a-4fc2-bd80-fbcb528e6b26" />
   <Project Path="Lab06/Lab06.csproj" Id="17785694-bbdd-4884-9733-1c7e69e373ac" />
+  <Project Path="Lab07/Lab07.csproj" Id="33bad114-90cb-4d8b-bf5c-d6f171163f6a" />
+  <Project Path="Lab08/Lab08.csproj" Id="0c519d9f-e761-4aaf-88e8-8ea1dd4c0005" />
+  <Project Path="Lab09/Lab09.csproj" Id="7e9b8f96-0d83-4593-b8b1-8f32887d0219" />
   <Project Path="Main_Menu/Main_Menu.csproj" />
+  <Project Path="Practics/Practics.csproj" Id="cc2c6768-559d-429c-bdca-06aeb5d87871" />
 </Solution>

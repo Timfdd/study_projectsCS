@@ -4,6 +4,10 @@ using Lab03;
 using Lab04;
 using Lab05;
 using Lab06;
+using Lab07;
+using Lab08;
+using Lab09;
+using Practics;
 using System;
 using System.Globalization;
 
@@ -29,10 +33,13 @@ namespace Main_Menu
                 Console.WriteLine("Laboratory02 (L2)        Practice02 (P2)");
                 Console.WriteLine("Laboratory03 (L3)        Practice03 (P3)");
                 Console.WriteLine("Laboratory04 (L4)        Practice04 (P4)");
-                Console.WriteLine("Laboratory05 (L5)");
-                Console.WriteLine("Laboratory06 (L6)");
+                Console.WriteLine("Laboratory05 (L5)        Practice05 (P5)");
+                Console.WriteLine("Laboratory06 (L6)        Practice06 (P6)");
+                Console.WriteLine("Laboratory06 (L7)        Practice06 (P7)");
+                Console.WriteLine("Laboratory06 (L8)        Practice06 (P8)");
+                Console.WriteLine("Laboratory06 (L9)        Practice06 (P9)");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour choise: ");
+                Console.Write("\n\nВаш выбор: ");
                 string choise = Console.ReadLine()!.Trim().ToUpper();
                 Console.WriteLine();
                 if (choise == "0") break;
@@ -45,11 +52,19 @@ namespace Main_Menu
                     case "L4": Lab04Menu(); break;
                     case "L5": Lab05Menu(); break;
                     case "L6": Lab06Menu(); break;
-                    case "P1": Practice01(); break;
-                    case "P2": Practice02(); break;
-                    case "P3": Practice03(); break;
-                    case "P4": Practice04(); break;
-                    default: Console.WriteLine("Wrong code"); break;
+                    case "L7": Lab07Menu(); break;
+                    case "L8": Lab08Menu(); break;
+                    case "L9": Lab09Menu(); break;
+                    case "P1": Practics00.Practice01(); break;
+                    case "P2": Practics00.Practice02(); break;
+                    case "P3": Practics00.Practice03(); break;
+                    case "P4": Practics00.Practice04(); break;
+                    case "P5": Practics00.Practice05(); break;
+                    case "P6": Practics00.Practice06(); break;
+                    case "P7": Practics00.Practice07(); break;
+                    case "P8": Practics00.Practice08(); break;
+                    case "P9": Practics00.Practice09(); break;
+                    default: Console.WriteLine("Неверный номер"); break;
                 }
             }
         }
@@ -67,10 +82,10 @@ namespace Main_Menu
                 Console.WriteLine("Task06           Task13");
                 Console.WriteLine("Task07");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -89,7 +104,7 @@ namespace Main_Menu
                         case 11: Lab01Tasks.Lab01Task11(); break;
                         case 12: Lab01Tasks.Lab01Task12(); break;
                         case 13: Lab01Tasks.Lab01Task13(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 13 && askrepeat());
             }
@@ -109,10 +124,10 @@ namespace Main_Menu
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08           Task16");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -134,7 +149,7 @@ namespace Main_Menu
                         case 14: Lab02Tasks.Lab02Task14(); break;
                         case 15: Lab02Tasks.Lab02Task15(); break;
                         case 16: Lab02Tasks.Lab02Task16(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 16 && askrepeat());
             }
@@ -154,10 +169,10 @@ namespace Main_Menu
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -178,7 +193,7 @@ namespace Main_Menu
                         case 13: Lab03Tasks.Lab03Task13(); break;
                         case 14: Lab03Tasks.Lab03Task14(); break;
                         case 15: Lab03Tasks.Lab03Task15(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 15 && askrepeat());
             }
@@ -197,10 +212,10 @@ namespace Main_Menu
                 Console.WriteLine("Task06           Task13");
                 Console.WriteLine("Task07");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -219,7 +234,7 @@ namespace Main_Menu
                         case 11: Lab04Tasks.Lab04Task11(); break;
                         case 12: Lab04Tasks.Lab04Task12(); break;
                         case 13: Lab04Tasks.Lab04Task13(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 13 && askrepeat());
             }
@@ -239,10 +254,10 @@ namespace Main_Menu
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08           Task16");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -264,7 +279,7 @@ namespace Main_Menu
                         case 14: Lab05Tasks.Lab05Task14(); break;
                         case 15: Lab05Tasks.Lab05Task15(); break;
                         case 16: Lab05Tasks.Lab05Task16(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 16 && askrepeat());
             }
@@ -279,10 +294,10 @@ namespace Main_Menu
                 Console.WriteLine("Task02           Task05");
                 Console.WriteLine("Task03           Task06");
                 Console.WriteLine("\nExit - 0");
-                Console.Write("\n\nYour task: ");
+                Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
-                Console.WriteLine($"    TASK{t}:\n");
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
                 if (t == 0) break;
                 do
                 {
@@ -294,130 +309,145 @@ namespace Main_Menu
                         case 4: Lab06Tasks.Lab06Task04(); break;
                         case 5: Lab06Tasks.Lab06Task05(); break;
                         case 6: Lab06Tasks.Lab06Task06(); break;
-                        default: Console.WriteLine("Wrong number"); break;
+                        default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 6 && askrepeat());
             }
         }
 
-        static void Practice01()
+        static void Lab07Menu()
         {
-            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
-
-
-            long n = Convert.ToInt64(Console.ReadLine());
-
-            if (n < 1 || n > 100_000_000) return;
-
-            long l = Convert.ToInt64(Console.ReadLine());
-            long w = Convert.ToInt64(Console.ReadLine());
-            long k = Convert.ToInt64(Console.ReadLine());
-
-            if (l < 1 || l > 100) return;
-            if (w < 1 || w > 100) return;
-            if (k < 1 || k > 100) return;
-
-            long s = 2 * n * (l + w + k) + w * n * (n - 1); // математическая модель задачи
-
-            Console.WriteLine(s);
-        }
-
-        static void Practice02()
-        {
-            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
-
-
-            CultureInfo cul = CultureInfo.InvariantCulture;
-
-            string input = Console.In.ReadToEnd();
-            var numbers = input.Split(new char[] { ' ', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
-
-            int c = 0;
-            int n = int.Parse(numbers[c++]);
-
-            int bfirm = 0;
-            double min = 100000.0;
-
-            for (int i = 1; i <= n; i++)
-            {
-                double x1 = double.Parse(numbers[c++], cul);
-                double y1 = double.Parse(numbers[c++], cul);
-                double z1 = double.Parse(numbers[c++], cul);
-
-                double x2 = double.Parse(numbers[c++], cul);
-                double y2 = double.Parse(numbers[c++], cul);
-                double z2 = double.Parse(numbers[c++], cul);
-
-                double c1 = double.Parse(numbers[c++], cul);
-                double c2 = double.Parse(numbers[c++], cul);
-
-                double s1 = 2.0 * (x1 * y1 + y1 * z1 + x1 * z1);
-                double s2 = 2.0 * (x2 * y2 + y2 * z2 + x2 * z2);
-
-                double v1 = (x1 * y1 * z1) / 1000.0;
-                double v2 = (x2 * y2 * z2) / 1000.0;
-
-                double m = (c1 * s2 - c2 * s1) / (v1 * s2 - v2 * s1);
-                double mr = Math.Round(m, 2);
-
-                if (mr < min)
-                {
-                    min = mr;
-                    bfirm = i;
-                }
-            }
-
-            Console.WriteLine(bfirm + " " + min.ToString("F2", cul));
-        }
-
-        static void Practice03()
-        {
-            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
-
-
-            long n = long.Parse(Console.ReadLine()!);
-            long t = 1, s = n, ans = 0;
-
             while (true)
             {
-                long mr = s / t;
-                long b = s - mr * t;
-                long a = t - b;
-
-                if (mr > 3)
+                Console.WriteLine("\n     Laboratory07");
+                Console.WriteLine("Task01           Task06");
+                Console.WriteLine("Task02           Task07");
+                Console.WriteLine("Task03           Task08");
+                Console.WriteLine("Task04           Task09");
+                Console.WriteLine("Task05");
+                Console.WriteLine("\nExit - 0");
+                Console.Write("\n\nВаш выбор: ");
+                int t = int.Parse(Console.ReadLine()!);
+                Console.WriteLine();
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
+                if (t == 0) break;
+                do
                 {
-                    t = t * 2;
-                    continue;
-                }
-                ans += mr == 3 ? a : 0;
-
-                if (mr + 1 > 3 && b > 0)
-                {
-                    s = b * (mr + 1);
-                    t = b;
-                    continue;
-                }
-                ans += mr + 1 == 3 ? b : 0;
-
-                break;
+                    switch (t)
+                    {
+                        case 1: Lab07Tasks.Lab07Task01(); break;
+                        case 2: Lab07Tasks.Lab07Task02(); break;
+                        case 3: Lab07Tasks.Lab07Task03(); break;
+                        case 4: Lab07Tasks.Lab07Task04(); break;
+                        case 5: Lab07Tasks.Lab07Task05(); break;
+                        case 6: Lab07Tasks.Lab07Task06(); break;
+                        case 7: Lab07Tasks.Lab07Task07(); break;
+                        case 8: Lab07Tasks.Lab07Task08(); break;
+                        case 9: Lab07Tasks.Lab07Task09(); break;
+                        default: Console.WriteLine("Неверный номер"); break;
+                    }
+                } while (t >= 1 && t <= 9 && askrepeat());
             }
-            Console.WriteLine(ans);
         }
 
-        static void Practice04()
+        static void Lab08Menu()
         {
-            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
-
-
-            long maxN = long.Parse(Console.ReadLine()!);
-            long answer = 0, d = 1;
-
-            while (d <= maxN)
+            while (true)
             {
-                answer += maxN / d;
-                d = d * 2 + 1;
+                Console.WriteLine("\n     Laboratory08");
+                Console.WriteLine("Task01           Task12");
+                Console.WriteLine("Task02           Task13");
+                Console.WriteLine("Task03           Task14");
+                Console.WriteLine("Task04           Task15");
+                Console.WriteLine("Task05           Task16");
+                Console.WriteLine("Task06           Task17");
+                Console.WriteLine("Task07           Task18");
+                Console.WriteLine("Task08           Task19");
+                Console.WriteLine("Task09           Task20");
+                Console.WriteLine("Task10           Task21");
+                Console.WriteLine("Task11");
+                Console.WriteLine("\nExit - 0");
+                Console.Write("\n\nВаш выбор: ");
+                int t = int.Parse(Console.ReadLine()!);
+                Console.WriteLine();
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
+                if (t == 0) break;
+                do
+                {
+                    switch (t)
+                    {
+                        case 1: Lab08Tasks.Lab08Task01(); break;
+                        case 2: Lab08Tasks.Lab08Task02(); break;
+                        case 3: Lab08Tasks.Lab08Task03(); break;
+                        case 4: Lab08Tasks.Lab08Task04(); break;
+                        case 5: Lab08Tasks.Lab08Task05(); break;
+                        case 6: Lab08Tasks.Lab08Task06(); break;
+                        case 7: Lab08Tasks.Lab08Task07(); break;
+                        case 8: Lab08Tasks.Lab08Task08(); break;
+                        case 9: Lab08Tasks.Lab08Task09(); break;
+                        case 10: Lab08Tasks.Lab08Task10(); break;
+                        case 11: Lab08Tasks.Lab08Task11(); break;
+                        case 12: Lab08Tasks.Lab08Task12(); break;
+                        case 13: Lab08Tasks.Lab08Task13(); break;
+                        case 14: Lab08Tasks.Lab08Task14(); break;
+                        case 15: Lab08Tasks.Lab08Task15(); break;
+                        case 16: Lab08Tasks.Lab08Task16(); break;
+                        case 17: Lab08Tasks.Lab08Task17(); break;
+                        case 18: Lab08Tasks.Lab08Task18(); break;
+                        case 19: Lab08Tasks.Lab08Task19(); break;
+                        case 20: Lab08Tasks.Lab08Task20(); break;
+                        case 21: Lab08Tasks.Lab08Task21(); break;
+                        default: Console.WriteLine("Неверный номер"); break;
+                    }
+                } while (t >= 1 && t <= 21 && askrepeat());
             }
-            Console.WriteLine(answer);
+        }
+
+        static void Lab09Menu()
+        {
+            while (true)
+            {
+                Console.WriteLine("\n     Laboratory09");
+                Console.WriteLine("Task01           Task10");
+                Console.WriteLine("Task02           Task11");
+                Console.WriteLine("Task03           Task12");
+                Console.WriteLine("Task04           Task13");
+                Console.WriteLine("Task05           Task14");
+                Console.WriteLine("Task06           Task15");
+                Console.WriteLine("Task07           Task16");
+                Console.WriteLine("Task08           Task17");
+                Console.WriteLine("Task09");
+                Console.WriteLine("\nExit - 0");
+                Console.Write("\n\nВаш выбор: ");
+                int t = int.Parse(Console.ReadLine()!);
+                Console.WriteLine();
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
+                if (t == 0) break;
+                do
+                {
+                    switch (t)
+                    {
+                        case 1: Lab09Tasks.Lab09Task01(); break;
+                        case 2: Lab09Tasks.Lab09Task02(); break;
+                        case 3: Lab09Tasks.Lab09Task03(); break;
+                        case 4: Lab09Tasks.Lab09Task04(); break;
+                        case 5: Lab09Tasks.Lab09Task05(); break;
+                        case 6: Lab09Tasks.Lab09Task06(); break;
+                        case 7: Lab09Tasks.Lab09Task07(); break;
+                        case 8: Lab09Tasks.Lab09Task08(); break;
+                        case 9: Lab09Tasks.Lab09Task09(); break;
+                        case 10: Lab09Tasks.Lab09Task10(); break;
+                        case 11: Lab09Tasks.Lab09Task11(); break;
+                        case 12: Lab09Tasks.Lab09Task12(); break;
+                        case 13: Lab09Tasks.Lab09Task13(); break;
+                        case 14: Lab09Tasks.Lab09Task14(); break;
+                        case 15: Lab09Tasks.Lab09Task15(); break;
+                        case 16: Lab09Tasks.Lab09Task16(); break;
+                        case 17: Lab09Tasks.Lab09Task17(); break;
+                        default: Console.WriteLine("Неверный номер"); break;
+                    }
+                } while (t >= 1 && t <= 17 && askrepeat());
+            }
         }
     }
 }
