@@ -7,6 +7,7 @@ namespace Practics
     {
         public static void Practice01()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             long n = Convert.ToInt64(Console.ReadLine());
@@ -24,9 +25,15 @@ namespace Practics
             long s = 2 * n * (l + w + k) + w * n * (n - 1); // математическая модель задачи
 
             Console.WriteLine(s);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice02()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             CultureInfo cul = CultureInfo.InvariantCulture;
@@ -70,9 +77,15 @@ namespace Practics
             }
 
             Console.WriteLine(bfirm + " " + min.ToString("F2", cul));
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice03()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             long n = long.Parse(Console.ReadLine()!);
@@ -102,9 +115,15 @@ namespace Practics
                 break;
             }
             Console.WriteLine(ans);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice04()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             long maxN = long.Parse(Console.ReadLine()!);
@@ -116,9 +135,15 @@ namespace Practics
                 d = d * 2 + 1;
             }
             Console.WriteLine(answer);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice05()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             string[] p = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -139,9 +164,15 @@ namespace Practics
                     if (sum < best) best = sum;
                 }
             Console.WriteLine(best);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice06()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             string[] lines = new string[100];
@@ -170,9 +201,15 @@ namespace Practics
                 else res[i] = "FR" + concat + "RF";
             }
             Console.WriteLine(res[n - 1]);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice07()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             int n = int.Parse(Console.ReadLine()!);
@@ -202,9 +239,15 @@ namespace Practics
             }
             BigInteger r = BigInteger.Parse(Console.ReadLine()!);
             Console.WriteLine((r - b) / a);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice08()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             string[] l1 = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -214,23 +257,74 @@ namespace Practics
             string[] l3 = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             double fx = int.Parse(l3[0]), fy = int.Parse(l3[1]), fz = int.Parse(l3[2]);
 
-            double[] w = { b, b, a, a, a, a };
-            double[] h = { c, c, c, c, b, b };
-            int[,] nb = new int[6, 4];
-            int[,] nbs = new int[6, 4];
+            double[] w = { b, b, a, a, a, a }, h = { c, c, c, c, b, b };
+            int[,] nb = new int[6, 4], nbs = new int[6, 4];
             for (int i = 0; i < 6; i++) for (int s = 0; s < 4; s++) nb[i, s] = -1;
             int[] ed = { 0,0,2,0, 0,1,3,0, 1,0,2,1, 1,1,3,1, 0,2,4,0, 0,3,5,0,
-             1,2,4,1, 1,3,5,1, 2,2,4,2, 2,3,5,2, 3,2,4,3, 3,3,5,3 };
+                 1,2,4,1, 1,3,5,1, 2,2,4,2, 2,3,5,2, 3,2,4,3, 3,3,5,3 };
             for (int i = 0; i < 12; i++)
             {
-                int fa = ed[4 * i], sa = ed[4 * i + 1], fb = ed[4 * i + 2], sb = ed[4 * i + 3];
-                nb[fa, sa] = fb; nbs[fa, sa] = sb;
-                nb[fb, sb] = fa; nbs[fb, sb] = sa;
+                nb[ed[4 * i], ed[4 * i + 1]] = ed[4 * i + 2]; nbs[ed[4 * i], ed[4 * i + 1]] = ed[4 * i + 3];
+                nb[ed[4 * i + 2], ed[4 * i + 3]] = ed[4 * i]; nbs[ed[4 * i + 2], ed[4 * i + 3]] = ed[4 * i + 1];
             }
 
-            int[,] store = new int[720, 6];
-            int[] slen = new int[720];
             double best = double.MaxValue;
+            int[] path = new int[6];
+            bool[] used = new bool[6];
+
+            double eval(int len, double pu, double pv, double qu, double qv)
+            {
+                double ox = 0, oy = 0, eux = 1, euy = 0, evx = 0, evy = 1;
+                double[] gx = new double[5], gy = new double[5], dx = new double[5], dy = new double[5], gl = new double[5];
+                for (int i = 0; i < len - 1; i++)
+                {
+                    int A = path[i], B = path[i + 1], sA = -1;
+                    for (int s = 0; s < 4; s++) if (nb[A, s] == B) { sA = s; break; }
+                    int sB = nbs[A, sA];
+                    double bx = sA == 1 ? w[A] : 0, by = sA == 3 ? h[A] : 0;
+                    double ddx = sA < 2 ? 0 : 1, ddy = sA < 2 ? 1 : 0;
+                    double nnx = sA == 0 ? -1 : sA == 1 ? 1 : 0, nny = sA == 2 ? -1 : sA == 3 ? 1 : 0;
+                    double L = sA < 2 ? h[A] : w[A];
+                    gx[i] = ox + bx * eux + by * evx; gy[i] = oy + bx * euy + by * evy;
+                    dx[i] = ddx * eux + ddy * evx; dy[i] = ddx * euy + ddy * evy;
+                    double npx = nnx * eux + nny * evx, npy = nnx * euy + nny * evy; gl[i] = L;
+                    double s0 = 0, d0 = sB == 1 ? w[B] : sB == 3 ? h[B] : 0;
+                    double s1 = sB < 2 ? 0 : 1, d1 = sB == 0 ? 1 : sB == 1 ? w[B] - 1 : sB == 2 ? 0 : h[B];
+                    double s2 = sB < 2 ? 1 : 0, d2 = sB == 2 ? 1 : sB == 3 ? h[B] - 1 : d0;
+                    double nox = gx[i] + s0 * dx[i] + d0 * npx, noy = gy[i] + s0 * dy[i] + d0 * npy;
+                    eux = (s1 - s0) * dx[i] + (d1 - d0) * npx; euy = (s1 - s0) * dy[i] + (d1 - d0) * npy;
+                    evx = (s2 - s0) * dx[i] + (d2 - d0) * npx; evy = (s2 - s0) * dy[i] + (d2 - d0) * npy;
+                    ox = nox; oy = noy;
+                }
+                double vx = ox + qu * eux + qv * evx - pu, vy = oy + qu * euy + qv * evy - pv;
+                double tprev = 0;
+                for (int i = 0; i < len - 1; i++)
+                {
+                    double den = vx * dy[i] - vy * dx[i];
+                    if (Math.Abs(den) < 1e-12) return double.MaxValue;
+                    double t = ((gx[i] - pu) * dy[i] - (gy[i] - pv) * dx[i]) / den;
+                    if (t <= tprev + 1e-12 || t >= 1 - 1e-12) return double.MaxValue;
+                    double s = (pu + t * vx - gx[i]) * dx[i] + (pv + t * vy - gy[i]) * dy[i];
+                    if (s < -1e-9 || s > gl[i] + 1e-9) return double.MaxValue;
+                    tprev = t;
+                }
+                return Math.Sqrt(vx * vx + vy * vy);
+            }
+
+            void dfs(int cf, int depth, int tf, double pu, double pv, double qu, double qv)
+            {
+                path[depth] = cf;
+                if (cf == tf) { double d = eval(depth + 1, pu, pv, qu, qv); if (d < best) best = d; return; }
+                if (depth == 5) return;
+                for (int s = 0; s < 4; s++)
+                {
+                    int nx = nb[cf, s];
+                    if (nx < 0 || used[nx]) continue;
+                    used[nx] = true;
+                    dfs(nx, depth + 1, tf, pu, pv, qu, qv);
+                    used[nx] = false;
+                }
+            }
 
             for (int sf = 0; sf < 6; sf++)
             {
@@ -242,113 +336,24 @@ namespace Practics
                     bool onf = (tf == 0 && fx == 0) || (tf == 1 && fx == a) || (tf == 2 && fy == 0)
                             || (tf == 3 && fy == b) || (tf == 4 && fz == 0) || (tf == 5 && fz == c);
                     if (!onf) continue;
-
                     double pu, pv, qu, qv;
                     if (sf < 2) { pu = sy; pv = sz; } else if (sf < 4) { pu = sx; pv = sz; } else { pu = sx; pv = sy; }
                     if (tf < 2) { qu = fy; qv = fz; } else if (tf < 4) { qu = fx; qv = fz; } else { qu = fx; qv = fy; }
-
-                    int np = 0;
-                    int[] seq = new int[6];
-                    seq[0] = sf;
-                    if (sf == tf) { store[np, 0] = sf; slen[np] = 1; np++; }
-                    for (int i1 = 0; i1 < 4; i1++)
-                    {
-                        int f1 = nb[sf, i1];
-                        if (f1 < 0) continue;
-                        seq[1] = f1;
-                        if (f1 == tf) { for (int q = 0; q < 2; q++) store[np, q] = seq[q]; slen[np] = 2; np++; }
-                        else for (int i2 = 0; i2 < 4; i2++)
-                        {
-                            int f2 = nb[f1, i2];
-                            if (f2 < 0 || f2 == sf || f2 == f1) continue;
-                            seq[2] = f2;
-                            if (f2 == tf) { for (int q = 0; q < 3; q++) store[np, q] = seq[q]; slen[np] = 3; np++; }
-                            else for (int i3 = 0; i3 < 4; i3++)
-                            {
-                                int f3 = nb[f2, i3];
-                                if (f3 < 0 || f3 == sf || f3 == f1 || f3 == f2) continue;
-                                seq[3] = f3;
-                                if (f3 == tf) { for (int q = 0; q < 4; q++) store[np, q] = seq[q]; slen[np] = 4; np++; }
-                                else for (int i4 = 0; i4 < 4; i4++)
-                                {
-                                    int f4 = nb[f3, i4];
-                                    if (f4 < 0 || f4 == sf || f4 == f1 || f4 == f2 || f4 == f3) continue;
-                                    seq[4] = f4;
-                                    if (f4 == tf) { for (int q = 0; q < 5; q++) store[np, q] = seq[q]; slen[np] = 5; np++; }
-                                    else for (int i5 = 0; i5 < 4; i5++)
-                                    {
-                                        int f5 = nb[f4, i5];
-                                        if (f5 < 0 || f5 == sf || f5 == f1 || f5 == f2 || f5 == f3 || f5 == f4) continue;
-                                        seq[5] = f5;
-                                        if (f5 == tf) { for (int q = 0; q < 6; q++) store[np, q] = seq[q]; slen[np] = 6; np++; }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    for (int pi = 0; pi < np; pi++)
-                    {
-                        int len = slen[pi];
-                        double ox = 0, oy = 0, eux = 1, euy = 0, evx = 0, evy = 1;
-                        double[] gx = new double[5], gy = new double[5], dx = new double[5], dy = new double[5], gl = new double[5];
-                        for (int i = 0; i < len - 1; i++)
-                        {
-                            int A = store[pi, i], Bf = store[pi, i + 1];
-                            int sA = -1;
-                            for (int s = 0; s < 4; s++) if (nb[A, s] == Bf) { sA = s; break; }
-                            int sB = nbs[A, sA];
-                            double bx, by, ddx, ddy, nnx, nny, L;
-                            if (sA == 0) { bx = 0; by = 0; ddx = 0; ddy = 1; nnx = -1; nny = 0; L = h[A]; }
-                            else if (sA == 1) { bx = w[A]; by = 0; ddx = 0; ddy = 1; nnx = 1; nny = 0; L = h[A]; }
-                            else if (sA == 2) { bx = 0; by = 0; ddx = 1; ddy = 0; nnx = 0; nny = -1; L = w[A]; }
-                            else { bx = 0; by = h[A]; ddx = 1; ddy = 0; nnx = 0; nny = 1; L = w[A]; }
-                            gx[i] = ox + bx * eux + by * evx;
-                            gy[i] = oy + bx * euy + by * evy;
-                            dx[i] = ddx * eux + ddy * evx;
-                            dy[i] = ddx * euy + ddy * evy;
-                            double npx = nnx * eux + nny * evx;
-                            double npy = nnx * euy + nny * evy;
-                            gl[i] = L;
-                            double s0, d0, s1, d1, s2, d2;
-                            if (sB == 0) { d0 = 0; s0 = 0; d1 = 1; s1 = 0; d2 = 0; s2 = 1; }
-                            else if (sB == 1) { d0 = w[Bf]; s0 = 0; d1 = w[Bf] - 1; s1 = 0; d2 = w[Bf]; s2 = 1; }
-                            else if (sB == 2) { d0 = 0; s0 = 0; d1 = 0; s1 = 1; d2 = 1; s2 = 0; }
-                            else { d0 = h[Bf]; s0 = 0; d1 = h[Bf]; s1 = 1; d2 = h[Bf] - 1; s2 = 0; }
-                            double nox = gx[i] + s0 * dx[i] + d0 * npx;
-                            double noy = gy[i] + s0 * dy[i] + d0 * npy;
-                            double neux = (s1 - s0) * dx[i] + (d1 - d0) * npx;
-                            double neuy = (s1 - s0) * dy[i] + (d1 - d0) * npy;
-                            double nevx = (s2 - s0) * dx[i] + (d2 - d0) * npx;
-                            double nevy = (s2 - s0) * dy[i] + (d2 - d0) * npy;
-                            ox = nox; oy = noy; eux = neux; euy = neuy; evx = nevx; evy = nevy;
-                        }
-                        double qx = ox + qu * eux + qv * evx;
-                        double qy = oy + qu * euy + qv * evy;
-                        double vx = qx - pu, vy = qy - pv;
-                        bool okPath = true;
-                        double tprev = 0;
-                        for (int i = 0; i < len - 1; i++)
-                        {
-                            double den = vx * dy[i] - vy * dx[i];
-                            if (Math.Abs(den) < 1e-12) { okPath = false; break; }
-                            double t = ((gx[i] - pu) * dy[i] - (gy[i] - pv) * dx[i]) / den;
-                            if (t <= tprev + 1e-12 || t >= 1 - 1e-12) { okPath = false; break; }
-                            double cx = pu + t * vx, cy = pv + t * vy;
-                            double s = (cx - gx[i]) * dx[i] + (cy - gy[i]) * dy[i];
-                            if (s < -1e-9 || s > gl[i] + 1e-9) { okPath = false; break; }
-                            tprev = t;
-                        }
-                        if (!okPath) continue;
-                        double d = Math.Sqrt(vx * vx + vy * vy);
-                        if (d < best) best = d;
-                    }
+                    used = new bool[6];
+                    used[sf] = true;
+                    dfs(sf, 0, tf, pu, pv, qu, qv);
                 }
             }
             Console.WriteLine(best.ToString("0.000", CultureInfo.InvariantCulture));
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
         public static void Practice09()
         {
+            Console.Clear();
             Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
 
             string[] l1 = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -416,6 +421,11 @@ namespace Practics
                 ans += S + (i + 1 < n2 ? " " : "");
             }
             Console.WriteLine(ans);
+            Console.WriteLine();
+
+            Console.WriteLine("Нажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
         }
     }
 }

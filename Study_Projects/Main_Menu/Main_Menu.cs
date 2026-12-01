@@ -11,7 +11,7 @@ using Practics;
 using System;
 using System.Globalization;
 
-namespace Main_Menu
+namespace Menu
 {
     class Menu
     {
@@ -28,6 +28,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("                   MENU\n            ");
                 Console.WriteLine("Laboratory01 (L1)        Practice01 (P1)");
                 Console.WriteLine("Laboratory02 (L2)        Practice02 (P2)");
@@ -38,9 +39,9 @@ namespace Main_Menu
                 Console.WriteLine("Laboratory06 (L7)        Practice06 (P7)");
                 Console.WriteLine("Laboratory06 (L8)        Practice06 (P8)");
                 Console.WriteLine("Laboratory06 (L9)        Practice06 (P9)");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
-                string choise = Console.ReadLine()!.Trim().ToUpper();
+                string choise = Console.ReadLine()!.ToUpper();
                 Console.WriteLine();
                 if (choise == "0") break;
                 
@@ -67,12 +68,14 @@ namespace Main_Menu
                     default: Console.WriteLine("Неверный номер"); break;
                 }
             }
+            Console.Clear();
         }
 
         static void Lab01Menu()
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory01");
                 Console.WriteLine("Task01           Task08");
                 Console.WriteLine("Task02           Task09");
@@ -81,7 +84,7 @@ namespace Main_Menu
                 Console.WriteLine("Task05           Task12");
                 Console.WriteLine("Task06           Task13");
                 Console.WriteLine("Task07");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -89,6 +92,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab01Tasks.Lab01Task01(); break;
@@ -114,6 +118,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory02");
                 Console.WriteLine("Task01           Task09");
                 Console.WriteLine("Task02           Task10");
@@ -123,7 +128,7 @@ namespace Main_Menu
                 Console.WriteLine("Task06           Task14");
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08           Task16");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -131,6 +136,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab02Tasks.Lab02Task01(); break;
@@ -159,6 +165,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory03");
                 Console.WriteLine("Task01           Task09");
                 Console.WriteLine("Task02           Task10");
@@ -168,7 +175,7 @@ namespace Main_Menu
                 Console.WriteLine("Task06           Task14");
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -176,6 +183,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab03Tasks.Lab03Task01(); break;
@@ -203,6 +211,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory04");
                 Console.WriteLine("Task01           Task08");
                 Console.WriteLine("Task02           Task09");
@@ -211,7 +220,7 @@ namespace Main_Menu
                 Console.WriteLine("Task05           Task12");
                 Console.WriteLine("Task06           Task13");
                 Console.WriteLine("Task07");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -219,6 +228,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab04Tasks.Lab04Task01(); break;
@@ -244,6 +254,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory05");
                 Console.WriteLine("Task01           Task09");
                 Console.WriteLine("Task02           Task10");
@@ -253,7 +264,7 @@ namespace Main_Menu
                 Console.WriteLine("Task06           Task14");
                 Console.WriteLine("Task07           Task15");
                 Console.WriteLine("Task08           Task16");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -261,6 +272,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab05Tasks.Lab05Task01(); break;
@@ -289,11 +301,12 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory06");
                 Console.WriteLine("Task01           Task04");
                 Console.WriteLine("Task02           Task05");
                 Console.WriteLine("Task03           Task06");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -301,6 +314,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab06Tasks.Lab06Task01(); break;
@@ -319,13 +333,14 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory07");
                 Console.WriteLine("Task01           Task06");
                 Console.WriteLine("Task02           Task07");
                 Console.WriteLine("Task03           Task08");
                 Console.WriteLine("Task04           Task09");
                 Console.WriteLine("Task05");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -333,6 +348,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab07Tasks.Lab07Task01(); break;
@@ -354,6 +370,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory08");
                 Console.WriteLine("Task01           Task12");
                 Console.WriteLine("Task02           Task13");
@@ -366,7 +383,7 @@ namespace Main_Menu
                 Console.WriteLine("Task09           Task20");
                 Console.WriteLine("Task10           Task21");
                 Console.WriteLine("Task11");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -374,6 +391,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab08Tasks.Lab08Task01(); break;
@@ -407,6 +425,7 @@ namespace Main_Menu
         {
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("\n     Laboratory09");
                 Console.WriteLine("Task01           Task10");
                 Console.WriteLine("Task02           Task11");
@@ -417,7 +436,7 @@ namespace Main_Menu
                 Console.WriteLine("Task07           Task16");
                 Console.WriteLine("Task08           Task17");
                 Console.WriteLine("Task09");
-                Console.WriteLine("\nExit - 0");
+                Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 int t = int.Parse(Console.ReadLine()!);
                 Console.WriteLine();
@@ -425,6 +444,7 @@ namespace Main_Menu
                 if (t == 0) break;
                 do
                 {
+                    Console.Clear();
                     switch (t)
                     {
                         case 1: Lab09Tasks.Lab09Task01(); break;
