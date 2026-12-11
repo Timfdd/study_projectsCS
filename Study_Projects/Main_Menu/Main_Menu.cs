@@ -7,6 +7,8 @@ using Lab06;
 using Lab07;
 using Lab08;
 using Lab09;
+using Lab10;
+using Lab11;
 using Practics;
 using System;
 using System.Globalization;
@@ -36,9 +38,11 @@ namespace Menu
                 Console.WriteLine("Laboratory04 (L4)        Practice04 (P4)");
                 Console.WriteLine("Laboratory05 (L5)        Practice05 (P5)");
                 Console.WriteLine("Laboratory06 (L6)        Practice06 (P6)");
-                Console.WriteLine("Laboratory06 (L7)        Practice06 (P7)");
-                Console.WriteLine("Laboratory06 (L8)        Practice06 (P8)");
-                Console.WriteLine("Laboratory06 (L9)        Practice06 (P9)");
+                Console.WriteLine("Laboratory07 (L7)        Practice07 (P7)");
+                Console.WriteLine("Laboratory08 (L8)        Practice08 (P8)");
+                Console.WriteLine("Laboratory09 (L9)        Practice09 (P9)");
+                Console.WriteLine("Laboratory10 (L10)       PracticeForms (PF)");
+                Console.WriteLine("Laboratory11 (L11)");
                 Console.WriteLine("\nВыход - 0");
                 Console.Write("\n\nВаш выбор: ");
                 string choise = Console.ReadLine()!.ToUpper();
@@ -56,6 +60,8 @@ namespace Menu
                     case "L7": Lab07Menu(); break;
                     case "L8": Lab08Menu(); break;
                     case "L9": Lab09Menu(); break;
+                    case "L10": Lab10Menu(); break;
+                    case "L11": Lab11Menu(); break;
                     case "P1": Practics00.Practice01(); break;
                     case "P2": Practics00.Practice02(); break;
                     case "P3": Practics00.Practice03(); break;
@@ -65,6 +71,7 @@ namespace Menu
                     case "P7": Practics00.Practice07(); break;
                     case "P8": Practics00.Practice08(); break;
                     case "P9": Practics00.Practice09(); break;
+                    case "PF": Practics00.PracticeFormsTask(); break;
                     default: Console.WriteLine("Неверный номер"); break;
                 }
             }
@@ -467,6 +474,90 @@ namespace Menu
                         default: Console.WriteLine("Неверный номер"); break;
                     }
                 } while (t >= 1 && t <= 17 && askrepeat());
+            }
+        }
+
+        static void Lab10Menu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("\n     Laboratory10");
+                Console.WriteLine("Task01           Task09");
+                Console.WriteLine("Task02           Task10");
+                Console.WriteLine("Task03           Task11");
+                Console.WriteLine("Task04           Task12");
+                Console.WriteLine("Task05           Task13");
+                Console.WriteLine("Task06           Task14");
+                Console.WriteLine("Task07           Task15");
+                Console.WriteLine("Task08           Task16");
+                Console.WriteLine("\nВыход - 0");
+                Console.Write("\n\nВаш выбор: ");
+                int t = int.Parse(Console.ReadLine()!);
+                Console.WriteLine();
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
+                if (t == 0) break;
+                do
+                {
+                    Console.Clear();
+                    switch (t)
+                    {
+                        case 1: Lab10Tasks.Lab10Task01(); break;
+                        case 2: Lab10Tasks.Lab10Task02(); break;
+                        case 3: Lab10Tasks.Lab10Task03(); break;
+                        case 4: Lab10Tasks.Lab10Task04(); break;
+                        case 5: Lab10Tasks.Lab10Task05(); break;
+                        case 6: Lab10Tasks.Lab10Task06(); break;
+                        case 7: Lab10Tasks.Lab10Task07(); break;
+                        case 8: Lab10Tasks.Lab10Task08(); break;
+                        case 9: Lab10Tasks.Lab10Task09(); break;
+                        case 10: Lab10Tasks.Lab10Task10(); break;
+                        case 11: Lab10Tasks.Lab10Task11(); break;
+                        case 12: Lab10Tasks.Lab10Task12(); break;
+                        case 13: Lab10Tasks.Lab10Task13(); break;
+                        case 14: Lab10Tasks.Lab10Task14(); break;
+                        case 15: Lab10Tasks.Lab10Task15(); break;
+                        case 16: Lab10Tasks.Lab10Task16(); break;
+                        default: Console.WriteLine("Неверный номер"); break;
+                    }
+                } while (t >= 1 && t <= 16 && askrepeat());
+            }
+        }
+
+        static void Lab11Menu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("\n     Laboratory10");
+                Console.WriteLine("Task01           Task06");
+                Console.WriteLine("Task02           Task07");
+                Console.WriteLine("Task03           Task08");
+                Console.WriteLine("Task04           Task09");
+                Console.WriteLine("Task05");
+                Console.WriteLine("\nВыход - 0");
+                Console.Write("\n\nВаш выбор: ");
+                int t = int.Parse(Console.ReadLine()!);
+                Console.WriteLine();
+                Console.WriteLine($"    ЗАДАНИЕ {t}:\n");
+                if (t == 0) break;
+                do
+                {
+                    Console.Clear();
+                    switch (t)
+                    {
+                        case 1: Lab11Tasks.Lab11Task01(); break;
+                        case 2: Lab11Tasks.Lab11Task02(); break;
+                        case 3: Lab11Tasks.Lab11Task03(); break;
+                        case 4: Lab11Tasks.Lab11Task04(); break;
+                        case 5: Lab11Tasks.Lab11Task05(); break;
+                        case 6: Lab11Tasks.Lab11Task06(); break;
+                        case 7: Lab11Tasks.Lab11Task07(); break;
+                        case 8: Lab11Tasks.Lab11Task08(); break;
+                        case 9: Lab11Tasks.Lab11Task09(); break;
+                        default: Console.WriteLine("Неверный номер"); break;
+                    }
+                } while (t >= 1 && t <= 9 && askrepeat());
             }
         }
     }

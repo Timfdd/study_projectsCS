@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Numerics;
+using System.Collections.Generic;
 namespace Practics
 {
     public class Practics00
@@ -427,5 +428,92 @@ namespace Practics
             Console.ReadLine();
             Console.Clear();
         }
+        public static void PracticeFormsTask()
+        {
+            Console.Clear();
+            Console.WriteLine("ВВОДИТЕ ДАННЫЕ ПО УСЛОВИЯМ ПРАКТИЧЕСКОГО ЗАДАНИЯ\n");
+
+            string rev(string s)
+            {
+                char[] c = s.ToCharArray();
+                Array.Reverse(c);
+                return new string(c);
+            }
+
+            string canon(string[] g)
+            {
+                string[] v =
+                {
+                    g[0] + " " + g[1] + " " + g[2],
+                    rev(g[2]) + " " + rev(g[1]) + " " + rev(g[0]),
+                    rev(g[0]) + " " + rev(g[1]) + " " + rev(g[2]),
+                    g[2] + " " + g[1] + " " + g[0]
+                };
+                string m = v[0];
+                for (int i = 1; i < 4; i++) if (string.CompareOrdinal(v[i], m) < 0) m = v[i];
+                return m;
+            }
+
+            int n = int.Parse(Console.ReadLine()!);
+            string[][] parts = new string[n][];
+            for (int i = 0; i < n; i++)
+            {
+                string[] t = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                parts[i] = new string[4];
+                for (int g = 0; g < 4; g++)
+                {
+                    char[] cs = new char[5];
+                    for (int k = 0; k < 5; k++) cs[k] = t[g * 5 + k][0];
+                    parts[i][g] = new string(cs);
+                }
+            }
+            string[][] halves = new string[2 * n][];
+            for (int i = 0; i < 2 * n; i++)
+            {
+                string[] t = Console.ReadLine()!.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                halves[i] = new string[3];
+                for (int g = 0; g < 3; g++)
+                {
+                    char[] cs = new char[5];
+                    for (int k = 0; k < 5; k++) cs[k] = t[g * 5 + k][0];
+                    halves[i][g] = new string(cs);
+                }
+            }
+
+            string[] hcanon = new string[2 * n];
+            for (int i = 0; i < 2 * n; i++) hcanon[i] = canon(halves[i]);
+
+            for (int i = 0; i < n; i++)
+            {
+                int h1 = -1, h2 = -1;
+                for (int s = 0; s < 4 && h1 < 0; s++)
+                    for (int d = 0; d < 2 && h1 < 0; d++)
+                    {
+                        string[] g = new string[4];
+                        for (int q = 0; q < 4; q++)
+                            g[q] = d == 0 ? parts[i][(s + q) % 4] : rev(parts[i][(s + q) % 4]);
+                        for (int p = 0; p < 2 && h1 < 0; p++)
+                        {
+                            string[] X, Y;
+                            if (p == 0) { X = new string[] { g[0], g[3], g[2] }; Y = new string[] { rev(g[0]), rev(g[1]), rev(g[2]) }; }
+                            else { X = new string[] { g[1], g[0], g[3] }; Y = new string[] { rev(g[1]), rev(g[2]), rev(g[3]) }; }
+                            string cx = canon(X), cy = canon(Y);
+                            int a = -1, b = -1;
+                            for (int q = 0; q < 2 * n && a < 0; q++) if (hcanon[q] == cx) a = q + 1;
+                            for (int q = 0; q < 2 * n && b < 0; q++) if (hcanon[q] == cy) b = q + 1;
+                            if (a > 0 && b > 0 && a != b)
+                            {
+                                h1 = Math.Min(a, b);
+                                h2 = Math.Max(a, b);
+                            }
+                        }
+                    }
+                Console.WriteLine(h1 > 0 ? $"{h1} {h2}" : "не найдено");
+            }
+
+            Console.WriteLine("\nНажмите Enter для возврата в меню...");
+            Console.ReadLine();
+            Console.Clear();
+        }
     }
-}
+}    

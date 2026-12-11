@@ -17,6 +17,8 @@
     <ProjectReference Include="..\Lab07\Lab07.csproj" />
     <ProjectReference Include="..\Lab08\Lab08.csproj" />
     <ProjectReference Include="..\Lab09\Lab09.csproj" />
+    <ProjectReference Include="..\Lab10\Lab10.csproj" />
+    <ProjectReference Include="..\Lab11\Lab11.csproj" />
     <ProjectReference Include="..\Practics\Practics.csproj" />
   </ItemGroup>
 
